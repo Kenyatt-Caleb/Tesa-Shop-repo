@@ -1,0 +1,1 @@
+This is a HTML, CSS and JavaScipt website where customers can order some items and get added to a shopping cart. Every time an item is picked, the number reduces by one and the selected items reflect on the right side.
