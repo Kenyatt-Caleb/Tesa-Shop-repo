@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesa Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Shop with Tesa</h1>
+        <div class="cart-status">Items in Cart: <span id="cart-count">0</span></div>
+    </header>
+
+    <div class="container">
+        <div class="products-grid" id="product-list"></div>
+        
+        <div class="cart-summary">
+            <h3>Your Selection</h3>
+            <div id="cart-items-preview"></div>
+            <hr>
+            <button id="checkout-btn" class="primary-btn" onclick="goToCheckout()" disabled>
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

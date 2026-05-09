@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Tesa Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="checkout-container">
+        <h2>Complete Your Purchase</h2>
+        <div id="order-summary" class="order-box"></div>
+        
+        <div class="payment-section">
+            <h3>Pay with M-Pesa </h3>
+            <p>Enter your phone number below to receive a prompt.</p>
+            <input type="text" id="phone" placeholder="0712345678">
+            <button class="mpesa-btn" onclick="handlePayment()">Pay Now</button>
+        </div>
+        <a href="index.html" class="back-link">← Back to Shop</a>
+    </div>
+
+    <script>
+        // Load data from localStorage
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const summary = document.getElementById('order-summary');
+        let total = 0;
+
+        if(cart.length === 0) {
+            summary.innerHTML = "<p>Your cart is empty.</p>";
+        } else {
+            summary.innerHTML = cart.map(item => {
+                total += item.price * item.quantity;
+                return `<div class="item-row">
+                            <span>${item.name} (x${item.quantity})</span>
+                            <span>Ksh ${item.price * item.quantity}</span>
+                        </div>`;
+            }).join('') + `<div class="total-row"><strong>Total: Ksh ${total}</strong></div>`;
+        }
+
+        function handlePayment() {
+            const phone = document.getElementById('phone').value;
+            if(phone.length < 10) return alert("Enter a valid M-Pesa number");
+            
+            alert(`M-Pesa Prompt sent to ${phone} for Ksh ${total}. Check your phone!`);
+            localStorage.clear(); // Clear cart after "payment"
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
